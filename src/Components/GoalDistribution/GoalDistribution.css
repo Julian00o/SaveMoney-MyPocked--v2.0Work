@@ -1,0 +1,121 @@
+/* Минималистичный дизайн GoalDistribution */
+.goal-distribution-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.goal-distribution-summary {
+  margin-bottom: var(--spacing-md);
+}
+
+.goal-distribution-summary h5 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.goal-distribution-summary p {
+  font-weight: 600;
+  margin: 0;
+}
+
+.summary-positive {
+  color: var(--color-success);
+}
+
+.summary-negative {
+  color: var(--color-danger);
+}
+
+.quick-distribute {
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.quick-distribute p {
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.quick-distribute-buttons {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.goal-distribution-item {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+}
+
+.goal-distribution-item-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.goal-distribution-item-title {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.goal-distribution-item-progress {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.goal-distribution-item-amount {
+  font-weight: 600;
+  color: var(--color-primary);
+  text-align: right;
+}
+
+.goal-distribution-item-inputs {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.goal-distribution-item-inputs .form-control {
+  flex: 1;
+}
+
+.goal-distribution-item-inputs .form-control.percentage-input {
+  flex: 0 0 80px;
+  width: 80px;
+}
+
+.goal-distribution-section-title {
+  margin-bottom: var(--spacing-md);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .quick-distribute-buttons {
+    flex-direction: column;
+  }
+  
+  .quick-distribute-buttons button {
+    width: 100%;
+  }
+  
+  .goal-distribution-item-inputs {
+    flex-direction: column;
+  }
+
+  .goal-distribution-item-inputs .form-control.percentage-input {
+    flex: 1;
+    width: 100%;
+  }
+}
+

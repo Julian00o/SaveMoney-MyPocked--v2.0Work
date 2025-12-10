@@ -1,0 +1,401 @@
+/* Retro Mech Theme - Gentle on Eyes */
+:root {
+  --bg-primary: #0c0c14;
+  --bg-secondary: #151520;
+  --bg-panel: #1e1e2e;  
+  --neon-blue: #5dadec;
+  --neon-green: #6ee7b7;
+  --neon-red: #f87171;
+  --neon-purple: #a78bfa;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --glow-blue: 0 0 15px rgba(93, 173, 236, 0.3);
+  --glow-green: 0 0 15px rgba(110, 231, 183, 0.3);
+  --glow-red: 0 0 15px rgba(248, 113, 113, 0.3);
+  --accent-gradient: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+@keyframes text-shimmer {
+  0% { background-position: -100% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes gear-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Основной контейнер - теперь прозрачный */
+.homeContainer {
+  min-height: 100vh;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 30px 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Убираем все фоновые элементы */
+.homeContainer::before,
+.gear-bg,
+.floating-dot {
+  display: none;
+}
+
+/* Контейнер для контента */
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Заголовок */
+.retro-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 20px;
+  position: relative;
+}
+
+.retro-header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  right: 25%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--neon-blue),
+    var(--neon-purple),
+    transparent
+  );
+  opacity: 0.5;
+}
+
+/* Summary блоки */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.balanceBox, .totalsBox {
+  background: rgba(30, 30, 46, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 32px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.balanceBox::before, .totalsBox::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--neon-blue), 
+    var(--neon-purple),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.balanceBox:hover, .totalsBox:hover {
+  transform: translateY(-5px);
+  border-color: rgba(93, 173, 236, 0.4);
+  box-shadow: 
+    0 15px 50px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(93, 173, 236, 0.2),
+    var(--glow-blue);
+}
+
+.balanceBox:hover::before, .totalsBox:hover::before {
+  opacity: 1;
+}
+
+/* Текст баланса */
+.balanceBox h2 {
+  font-size: 3rem;
+  margin: 20px 0 15px;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: text-shimmer 4s linear infinite;
+  font-weight: 700;
+  text-shadow: 0 0 30px rgba(93, 173, 236, 0.3);
+}
+
+.balanceBox p:first-child {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.balanceBox p:first-child::before {
+  content: "↳";
+  color: var(--neon-blue);
+  font-size: 1.2rem;
+}
+
+/* Статус */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.status-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--neon-green);
+  box-shadow: 0 0 20px var(--neon-green);
+  animation: gentle-pulse 2s infinite;
+  position: relative;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--neon-green);
+  opacity: 0.5;
+  animation: gentle-pulse 2s infinite reverse;
+}
+
+.status-dot.warning {
+  background: var(--neon-red);
+  box-shadow: 0 0 20px var(--neon-red);
+}
+
+.status-dot.warning::after {
+  border-color: var(--neon-red);
+}
+
+/* Тоталы */
+.totalsBox p {
+  margin: 18px 0;
+  font-size: 1.15rem;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  position: relative;
+}
+
+.totalsBox p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-blue), transparent);
+  transition: width 0.3s ease;
+}
+
+.totalsBox p:hover::before {
+  width: 100%;
+}
+
+.income, .expense {
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 10px;
+  background: rgba(110, 231, 183, 0.15);
+  border: 1px solid rgba(110, 231, 183, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(110, 231, 183, 0.1);
+  transition: all 0.3s ease;
+}
+
+.income:hover {
+  transform: translateX(-3px);
+  box-shadow: 0 6px 20px rgba(110, 231, 183, 0.2);
+}
+
+.expense {
+  background: rgba(248, 113, 113, 0.15);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  box-shadow: 0 4px 15px rgba(248, 113, 113, 0.1);
+}
+
+.expense:hover {
+  transform: translateX(-3px);
+  box-shadow: 0 6px 20px rgba(248, 113, 113, 0.2);
+}
+
+/* Индикатор операций */
+.operations-count {
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 1rem;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.operations-count strong {
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background-color: rgba(93, 173, 236, 0.1);
+}
+
+/* Анимация загрузки */
+.loading-container {
+  text-align: center;
+  padding: 80px;
+  color: var(--text-secondary);
+  background: rgba(30, 30, 46, 0.8);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 40px auto;
+  max-width: 500px;
+}
+
+.loading-gear {
+  font-size: 5rem;
+  color: var(--neon-blue);
+  animation: gear-rotate 3s linear infinite;
+  margin-bottom: 30px;
+  filter: drop-shadow(0 0 20px rgba(93, 173, 236, 0.5));
+}
+
+.loading-text {
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+.loading-text::after {
+  content: "...";
+  animation: gentle-pulse 1.5s infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .homeContainer {
+    padding: 20px 15px;
+  }
+  
+  .content-wrapper {
+    padding: 15px;
+  }
+  
+  .summary {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .balanceBox, .totalsBox {
+    padding: 25px;
+    border-radius: 18px;
+  }
+  
+  .balanceBox h2 {
+    font-size: 2.5rem;
+  }
+  
+  .retro-header {
+    margin-bottom: 30px;
+    padding: 15px;
+  }
+  
+  .loading-container {
+    padding: 50px 30px;
+    margin: 20px;
+  }
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(30, 30, 46, 0.5);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    var(--neon-blue),
+    var(--neon-purple)
+  );
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}
+
+/* Светлая тема (опционально) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-panel: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+  }
+  
+  .balanceBox, .totalsBox {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  }
+  
+  .balanceBox:hover, .totalsBox:hover {
+    border-color: rgba(93, 173, 236, 0.3);
+    box-shadow: 
+      0 15px 50px rgba(0, 0, 0, 0.15),
+      0 0 0 1px rgba(93, 173, 236, 0.2);
+  }
+}

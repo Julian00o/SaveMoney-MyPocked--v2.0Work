@@ -1,0 +1,230 @@
+/* Header - Retro Mech Gentle Theme */
+.headerContainer {
+  background: rgba(20, 20, 30, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(93, 173, 236, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.headerContainer:hover {
+  background: rgba(25, 25, 40, 0.9);
+  border-bottom-color: rgba(93, 173, 236, 0.25);
+  box-shadow: 
+    0 8px 40px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(93, 173, 236, 0.1);
+}
+
+.headerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+/* Логотип */
+.logo {
+  text-decoration: none;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.logo h1 {
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  margin: 0;
+  padding: 5px 0;
+  letter-spacing: -0.5px;
+  position: relative;
+  display: inline-block;
+}
+
+.logo::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--neon-blue), 
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 2px;
+}
+
+.logo:hover::after {
+  opacity: 1;
+}
+
+.logo:hover h1 {
+  animation: text-shimmer 3s linear infinite;
+}
+
+/* Навигация */
+.navLinks {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.navLink {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 8px 20px;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid transparent;
+  letter-spacing: 0.3px;
+}
+
+.navLink::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(93, 173, 236, 0.1), 
+    rgba(167, 139, 250, 0.1)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 11px;
+}
+
+.navLink:hover {
+  color: var(--neon-blue);
+  transform: translateY(-2px);
+  border-color: rgba(93, 173, 236, 0.3);
+  box-shadow: 
+    0 4px 20px rgba(93, 173, 236, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.navLink:hover::before {
+  opacity: 1;
+}
+
+/* Активные ссылки */
+.navLink:active {
+  transform: translateY(0);
+  transition: transform 0.1s ease;
+}
+
+/* Кнопка Sign up - особый стиль */
+.navLinks a[href*="register"] {
+  background: linear-gradient(135deg, 
+    rgba(93, 173, 236, 0.15), 
+    rgba(167, 139, 250, 0.15)
+  );
+  border: 1px solid rgba(93, 173, 236, 0.3);
+}
+
+.navLinks a[href*="register"]:hover {
+  background: linear-gradient(135deg, 
+    rgba(93, 173, 236, 0.25), 
+    rgba(167, 139, 250, 0.25)
+  );
+  box-shadow: 
+    0 6px 25px rgba(93, 173, 236, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Иконки для ссылок */
+.navLink::after {
+  content: "→";
+  margin-left: 8px;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.navLink:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .headerInner {
+    padding: 0 15px;
+    height: 60px;
+  }
+  
+  .logo h1 {
+    font-size: 1.5rem;
+  }
+  
+  .navLinks {
+    gap: 15px;
+  }
+  
+  .navLink {
+    padding: 6px 15px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerInner {
+    flex-direction: column;
+    height: auto;
+    padding: 15px;
+  }
+  
+  .logo {
+    margin-bottom: 15px;
+  }
+  
+  .navLinks {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Анимация появления */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.headerContainer {
+  animation: slideDown 0.5s ease-out;
+}
+
+/* Индикатор активной страницы */
+.navLink.active {
+  color: var(--neon-blue);
+  background: rgba(93, 173, 236, 0.1);
+  border-color: rgba(93, 173, 236, 0.3);
+}

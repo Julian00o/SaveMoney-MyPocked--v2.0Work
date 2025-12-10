@@ -1,0 +1,108 @@
+/* Минималистичная форма добавления транзакции */
+.addTransactionForm {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr auto auto;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.addTransactionForm input,
+.addTransactionForm select {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-family: inherit;
+  color: var(--color-text);
+  background: var(--color-bg);
+  transition: all 0.2s ease;
+}
+
+.addTransactionForm input:focus,
+.addTransactionForm select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.addTransactionForm input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.addTransactionForm select {
+  cursor: pointer;
+}
+
+.transaction-type-select {
+  min-width: 120px;
+}
+
+.category-select {
+  min-width: 150px;
+}
+
+.addTransactionForm button {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: none;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.addTransactionForm button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.addTransactionForm button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.addTransactionForm button:hover {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+  transform: translateY(-1px);
+}
+
+.addTransactionForm button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.addTransactionForm button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .addTransactionForm {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .addTransactionForm button {
+    width: 100%;
+  }
+}

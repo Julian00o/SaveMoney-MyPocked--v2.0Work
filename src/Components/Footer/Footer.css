@@ -1,0 +1,84 @@
+/* Минималистичный Footer */
+.footerContainer {
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-xl) 0;
+  margin-top: var(--spacing-2xl);
+}
+
+.footerInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+/* Навигационные элементы */
+.footerRight {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+/* Ссылки навигации */
+.footerRight a {
+  text-decoration: none;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.footerRight a:hover {
+  color: var(--color-primary);
+  background: var(--color-bg-tertiary);
+}
+
+.footerRight a.active {
+  color: var(--color-primary);
+  background: var(--color-bg-tertiary);
+  font-weight: 600;
+}
+
+.footerRight a h1 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 768px) {
+  .footerContainer {
+    padding: var(--spacing-lg) 0;
+    margin-top: var(--spacing-xl);
+  }
+  
+  .footerRight {
+    gap: var(--spacing-sm);
+  }
+  
+  .footerRight a {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footerRight {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+  
+  .footerRight a {
+    width: 100%;
+    max-width: 200px;
+    justify-content: center;
+  }
+}

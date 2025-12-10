@@ -1,0 +1,55 @@
+/* Минималистичный дизайн Recommendations */
+.recommendations-card {
+  margin-bottom: var(--spacing-xl);
+}
+
+.recommendations-header {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.recommendation-item {
+  background: transparent;
+  border: none;
+  padding: var(--spacing-md) 0;
+}
+
+.recommendation-item:not(:last-child) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recommendation-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.recommendation-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.recommendation-text {
+  flex: 1;
+}
+
+.recommendation-title {
+  margin-bottom: var(--spacing-xs);
+  font-weight: 600;
+}
+
+.recommendation-message {
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.9375rem;
+}
+
+.recommendation-action {
+  display: block;
+  margin-top: var(--spacing-sm);
+  font-style: italic;
+  opacity: 0.9;
+  font-size: 0.875rem;
+}
+

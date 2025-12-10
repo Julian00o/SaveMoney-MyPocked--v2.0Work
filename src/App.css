@@ -1,0 +1,14 @@
+/* Минималистичный дизайн приложения */
+.app-container {
+  min-height: 100vh;
+  background: var(--color-bg);
+  position: relative;
+}
+
+.app-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Убрали все планетарные элементы - теперь чистый минимализм */

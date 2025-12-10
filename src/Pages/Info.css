@@ -1,0 +1,491 @@
+/* Минималистичный дизайн Info */
+.info-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  min-height: calc(100vh - 144px);
+  padding-bottom: calc(var(--spacing-2xl) + 100px); /* Отступ для футера */
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+/* Вкладки */
+.info-tabs {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: var(--spacing-xl);
+  background: var(--color-bg-secondary);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-lg);
+}
+
+.info-tabs .btn {
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.info-tabs .btn-primary {
+  background: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-tabs .btn-outline-primary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.info-tabs .btn-outline-primary:hover {
+  background: var(--color-bg);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* Accordion улучшенный */
+.accordion {
+  --bs-accordion-bg: var(--color-bg);
+  --bs-accordion-border-color: var(--color-border);
+  --bs-accordion-border-radius: var(--radius-md);
+  --bs-accordion-btn-color: var(--color-text);
+  --bs-accordion-btn-bg: var(--color-bg-secondary);
+  --bs-accordion-active-color: var(--color-primary);
+  --bs-accordion-active-bg: var(--color-bg-secondary);
+}
+
+.accordion-button {
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg-secondary);
+  border: none;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.accordion-button:not(.collapsed) {
+  color: var(--color-primary);
+  background: var(--color-bg-secondary);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: var(--color-primary);
+}
+
+.accordion-body {
+  color: var(--color-text);
+  background: var(--color-bg);
+  padding: var(--spacing-lg);
+  line-height: 1.7;
+}
+
+/* Карточки заметок */
+.notes-card,
+.quick-notes-card {
+  background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.notes-card::before,
+.quick-notes-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.notes-card:hover::before,
+.quick-notes-card:hover::before {
+  opacity: 1;
+}
+
+.notes-card:hover,
+.quick-notes-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+.notes-card .card-header,
+.quick-notes-card .card-header {
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-lg);
+}
+
+.notes-card .card-header h5,
+.quick-notes-card .card-header h5 {
+  color: var(--color-text);
+  font-weight: 600;
+  margin: 0;
+}
+
+.form-label-custom {
+  color: #111827;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.9375rem;
+}
+
+.notes-textarea {
+  font-family: inherit;
+  resize: vertical;
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #d1d5db;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  min-height: 300px;
+  line-height: 1.8;
+  transition: all 0.3s ease;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.notes-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  background: #ffffff;
+  color: #000000;
+}
+
+.notes-textarea:hover {
+  border-color: var(--color-primary-light);
+  background: #ffffff;
+}
+
+.notes-textarea::placeholder {
+  color: #6b7280;
+  opacity: 1;
+  font-weight: 400;
+}
+
+.notes-textarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.quick-note-item {
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  transition: all 0.3s ease;
+  animation: slideInLeft 0.3s ease-out;
+  border-left: 3px solid transparent;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.quick-note-item:last-child {
+  border-bottom: none;
+}
+
+.quick-note-item:hover {
+  background: var(--color-bg-secondary);
+  border-left-color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.quick-note-item.completed {
+  opacity: 0.6;
+  background: var(--color-bg-tertiary);
+}
+
+.note-content {
+  flex: 1;
+}
+
+.note-checkbox .form-check-input {
+  margin-right: var(--spacing-sm);
+}
+
+.note-checkbox .form-check-label {
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.quick-note-item.completed .form-check-label {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+}
+
+.note-date {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-xs);
+  display: block;
+}
+
+.delete-btn {
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.empty-notes-state {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--color-text-secondary);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.empty-notes-icon {
+  font-size: 4rem;
+  opacity: 0.4;
+  margin-bottom: var(--spacing-md);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.notes-summary {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-md);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.notes-summary small {
+  color: var(--color-text-secondary);
+}
+
+/* Калькуляторы */
+.calculator-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  height: 100%;
+}
+
+.calculator-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+.calculator-card .card-title {
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: var(--spacing-lg);
+}
+
+.calculator-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.calculator-result {
+  text-align: center;
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.calculator-result-label {
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.875rem;
+}
+
+.calculator-result-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+}
+
+.calculator-result-value-success {
+  color: var(--color-success);
+}
+
+.calculator-result-value-warning {
+  color: var(--color-warning);
+}
+
+.calculator-result-value-primary {
+  color: var(--color-primary);
+}
+
+.calculator-result-value-info {
+  color: #8b5cf6;
+}
+
+.calculator-result-details {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.calculator-info-card {
+  margin-top: var(--spacing-xl);
+}
+
+.calculator-info-card .card-body {
+  background: var(--color-bg-secondary);
+}
+
+.calculator-info-card h5 {
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: var(--spacing-lg);
+}
+
+.calculator-info-item {
+  margin-bottom: var(--spacing-md);
+}
+
+.calculator-info-item strong {
+  color: var(--color-text);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.calculator-info-item .small {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* Настройки */
+.settings-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.setting-item {
+  padding: var(--spacing-xl);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: all 0.2s ease;
+}
+
+.setting-item:hover {
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.setting-icon {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+.setting-item h6 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.setting-item p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.6;
+}
+
+/* Кнопки заметок */
+.save-notes-btn,
+.clear-notes-btn {
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.save-notes-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.clear-notes-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.save-notes-btn:disabled,
+.clear-notes-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.add-quick-note-btn {
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.add-quick-note-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .info-container {
+    padding: var(--spacing-lg) var(--spacing-md);
+    padding-bottom: calc(var(--spacing-2xl) + 120px);
+  }
+  
+  .info-tabs {
+    flex-direction: column;
+  }
+  
+  .info-tabs .btn {
+    width: 100%;
+  }
+
+  .notes-textarea {
+    min-height: 200px;
+  }
+}

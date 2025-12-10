@@ -1,0 +1,287 @@
+/* Минималистичный дизайн Budgets */
+.budgets-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  min-height: calc(100vh - 144px);
+  padding-bottom: calc(var(--spacing-2xl) + 100px); /* Отступ для футера */
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* Статистика */
+.stats-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+.stats-card .card-body {
+  padding: var(--spacing-xl);
+}
+
+.stats-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-lg);
+}
+
+.stat-item {
+  text-align: center;
+  padding: var(--spacing-md);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stat-value-primary {
+  color: var(--color-primary);
+}
+
+.stat-value-success {
+  color: var(--color-success);
+}
+
+.stat-value-danger {
+  color: var(--color-danger);
+}
+
+.stat-value-info {
+  color: #22d3ee;
+}
+
+.stat-value-warning {
+  color: var(--color-warning);
+}
+
+.stats-progress-bar {
+  height: 10px;
+  border-radius: var(--radius-sm);
+  margin-top: var(--spacing-md);
+}
+
+/* Пустое состояние */
+.empty-state-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: 5rem;
+  opacity: 0.3;
+  margin-bottom: var(--spacing-lg);
+}
+
+.empty-state-text {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text);
+}
+
+.empty-state-subtext {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Карточки бюджетов */
+.budget-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.budget-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+
+.budget-card.budget-warning {
+  border-color: var(--color-warning);
+  background: linear-gradient(135deg, var(--color-bg) 0%, rgba(245, 158, 11, 0.05) 100%);
+}
+
+.budget-card.budget-critical {
+  border-color: var(--color-danger);
+  background: linear-gradient(135deg, var(--color-bg) 0%, rgba(239, 68, 68, 0.05) 100%);
+}
+
+.budget-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-md);
+}
+
+.budget-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-xs);
+}
+
+.budget-card-limit {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.budget-card-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.budget-alert {
+  padding: var(--spacing-sm);
+  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.budget-progress-section {
+  margin-bottom: var(--spacing-md);
+}
+
+.budget-progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+  font-size: 0.9rem;
+}
+
+.budget-progress-spent {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.budget-progress-remaining {
+  font-weight: 700;
+}
+
+.budget-progress-remaining-positive {
+  color: var(--color-success);
+}
+
+.budget-progress-remaining-negative {
+  color: var(--color-danger);
+}
+
+.budget-progress-bar {
+  height: 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.budget-progress-percentage {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+/* Модальные окна */
+.modal-content {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--spacing-lg);
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.modal-body {
+  padding: var(--spacing-lg);
+}
+
+.modal-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-lg);
+}
+
+.form-disabled {
+  background: var(--color-bg-secondary);
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  margin-right: var(--spacing-xs);
+}
+
+.btn-add-budget {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .budgets-container {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+  
+  .page-title {
+    font-size: 1.75rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .empty-state-card {
+    padding: 40px 20px;
+  }
+
+  .empty-state-icon {
+    font-size: 4rem;
+  }
+
+  .empty-state-text {
+    font-size: 1.25rem;
+  }
+}
