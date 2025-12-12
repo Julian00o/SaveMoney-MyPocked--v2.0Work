@@ -1,189 +1,343 @@
-/* Боковая панель навигации */
-.sidebar {
-  position: fixed;
-  top: 0;
-  right: 0;
-  height: 100vh;
-  width: 0;
-  z-index: 1000;
-  transition: width 0.3s ease;
-  pointer-events: none;
+/* Sidebar.css */
+
+/* CSS переменные для светлой и темной темы */
+:root {
+  --sidebar-bg: #1e1e1e;
+  --sidebar-card-bg: #ffffff;
+  --sidebar-text: #212529;
+  --sidebar-text-secondary: #6c757d;
+  --sidebar-border: #dee2e6;
+  --sidebar-accent: #4361ee;
+  --sidebar-accent-hover: #3a56d4;
+  --sidebar-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  --sidebar-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.2);
+  --sidebar-radius: 16px;
+  --sidebar-transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.sidebar.open {
-  width: 100%;
-  pointer-events: auto;
-}
-
-.sidebar-card {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  width: 280px;
-  max-height: 80vh;
-  overflow-y: auto;
-  opacity: 0;
-  transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
-  pointer-events: none;
-  margin-right: var(--spacing-lg);
-}
-
-.sidebar.open .sidebar-card {
-  opacity: 1;
-  transform: translateY(-50%) translateX(0);
-  pointer-events: auto;
-}
-
-.sidebar-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--spacing-lg);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.sidebar-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--color-text);
-  margin: 0;
-}
-
-.sidebar-close {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  padding: 0;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-md);
-  transition: all 0.2s ease;
-}
-
-.sidebar-close:hover {
-  background: var(--color-bg-secondary);
-  color: var(--color-text);
-}
-
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  padding: var(--spacing-md);
-  gap: var(--spacing-xs);
-}
-
-.sidebar-link {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
-  padding: var(--spacing-md);
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  border-radius: var(--radius-md);
-  transition: all 0.2s ease;
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.sidebar-link:hover {
-  background: var(--color-bg-secondary);
-  color: var(--color-primary);
-  transform: translateX(-4px);
-}
-
-.sidebar-link.active {
-  background: var(--color-bg-secondary);
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.sidebar-icon {
-  font-size: 1.25rem;
-  width: 24px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.sidebar-text {
-  flex: 1;
-}
-
-.sidebar-divider {
-  height: 1px;
-  background: var(--color-border);
-  margin: var(--spacing-xs) 0;
+[data-theme="dark"] {
+  --sidebar-bg: #0f172a;
+  --sidebar-card-bg: #1e293b;
+  --sidebar-text: #f1f5f9;
+  --sidebar-text-secondary: #94a3b8;
+  --sidebar-border: #334155;
+  --sidebar-accent: #60a5fa;
+  --sidebar-accent-hover: #93c5fd;
+  --sidebar-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --sidebar-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.4);
 }
 
 /* Кнопка открытия/закрытия */
 .sidebar-toggle {
   position: fixed;
-  top: 50%;
-  right: var(--spacing-lg);
-  transform: translateY(-50%);
-  z-index: 999;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-lg);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-md);
+  top: 20px;
+  left: 20px;
+  z-index: 1002;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--sidebar-accent);
+  color: white;
+  border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  color: var(--color-text);
-  font-size: 1.25rem;
+  font-size: 24px;
+  transition: var(--sidebar-transition);
+  box-shadow: var(--sidebar-shadow);
+  animation: toggleBounce 2s ease-in-out infinite;
 }
 
 .sidebar-toggle:hover {
-  background: var(--color-bg-secondary);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-50%) scale(1.05);
+  transform: scale(1.1) rotate(15deg);
+  box-shadow: var(--sidebar-shadow-hover);
+  background: var(--sidebar-accent-hover);
 }
 
 .sidebar-toggle.open {
-  background: var(--color-primary);
-  color: white;
-  border-color: var(--color-primary);
+  transform: rotate(180deg);
+  background: #ef4444;
 }
 
 .sidebar-toggle.open:hover {
-  background: var(--color-primary);
-  opacity: 0.9;
+  background: #dc2626;
+  transform: rotate(180deg) scale(1.1);
 }
 
 .toggle-icon {
-  font-size: 1.25rem;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+@keyframes toggleBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Боковая панель */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -350px;
+  width: 300px;
+  height: 100vh;
+  z-index: 1001;
+  transition: var(--sidebar-transition);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-card {
+  background: var(--sidebar-card-bg);
+  border-radius: var(--sidebar-radius);
+  box-shadow: var(--sidebar-shadow);
+  width: 100%;
+  height: calc(100vh - 40px);
+  overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+  animation: cardSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left center;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.sidebar-header {
+  background: linear-gradient(135deg, var(--sidebar-accent), #8b5cf6);
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.sidebar-title {
+  color: white;
+  font-size: 1.3rem;
   font-weight: 600;
+  margin: 0;
+  animation: titleGlow 2s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+  }
+}
+
+.sidebar-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 18px;
+}
+
+.sidebar-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* Навигация */
+.sidebar-nav {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: calc(100% - 90px);
+  overflow-y: auto;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: var(--sidebar-accent);
+  border-radius: 3px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: var(--sidebar-accent-hover);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 20px;
+  text-decoration: none;
+  color: var(--sidebar-text);
+  border-radius: 12px;
+  transition: var(--sidebar-transition);
+  position: relative;
+  overflow: hidden;
+  animation: linkAppear 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.sidebar-link:nth-child(1) { animation-delay: 0.1s; }
+.sidebar-link:nth-child(2) { animation-delay: 0.2s; }
+.sidebar-link:nth-child(3) { animation-delay: 0.3s; }
+.sidebar-link:nth-child(4) { animation-delay: 0.4s; }
+.sidebar-link:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes linkAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(67, 97, 238, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.sidebar-link:hover::before {
+  left: 100%;
+}
+
+.sidebar-link:hover {
+  background: var(--sidebar-accent);
+  color: white;
+  transform: translateX(10px) scale(1.02);
+  box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+
+.sidebar-link.active {
+  background: var(--sidebar-accent);
+  color: white;
+  box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+  animation: activePulse 2s infinite;
+}
+
+@keyframes activePulse {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(67, 97, 238, 0.5);
+  }
+}
+
+.sidebar-icon {
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.sidebar-link:hover .sidebar-icon {
+  transform: scale(1.2) rotate(5deg);
+  animation: iconBounce 0.5s ease;
+}
+
+@keyframes iconBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+.sidebar-link.active .sidebar-icon {
+  animation: iconFloat 2s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.sidebar-text {
+  font-size: 1rem;
+  font-weight: 500;
   transition: transform 0.3s ease;
 }
 
-.sidebar-toggle.open .toggle-icon {
-  transform: rotate(90deg);
+.sidebar-link:hover .sidebar-text {
+  transform: translateX(5px);
 }
 
-/* Overlay */
+/* Overlay для закрытия */
 .sidebar-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(2px);
-  z-index: 999;
-  animation: fadeIn 0.3s ease;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
 }
 
 @keyframes fadeIn {
@@ -195,30 +349,203 @@
   }
 }
 
+/* Декоративные элементы */
+.sidebar-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(67, 97, 238, 0.1) 0%, transparent 70%);
+  z-index: -1;
+  animation: floatOrb 20s infinite linear;
+}
+
+.sidebar-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -30%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+  z-index: -1;
+  animation: floatOrb 25s infinite linear reverse;
+}
+
+@keyframes floatOrb {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(20px, -20px) rotate(90deg);
+  }
+  50% {
+    transform: translate(0, -40px) rotate(180deg);
+  }
+  75% {
+    transform: translate(-20px, -20px) rotate(270deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+/* Индикатор текущей страницы */
+.sidebar-link::after {
+  content: '';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-link.active::after {
+  opacity: 1;
+  animation: dotPulse 2s infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0);
+  }
+}
+
 /* Адаптивность */
 @media (max-width: 768px) {
-  .sidebar-card {
-    width: 260px;
-    margin-right: var(--spacing-md);
+  .sidebar {
+    left: -100%;
+    width: 85%;
+    max-width: 300px;
   }
   
   .sidebar-toggle {
-    right: var(--spacing-md);
-    width: 44px;
-    height: 44px;
+    top: 15px;
+    left: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+  
+  .sidebar-card {
+    height: calc(100vh - 30px);
+  }
+  
+  .sidebar-header {
+    padding: 20px;
+  }
+  
+  .sidebar-title {
+    font-size: 1.1rem;
+  }
+  
+  .sidebar-nav {
+    padding: 15px;
+  }
+  
+  .sidebar-link {
+    padding: 14px 18px;
   }
 }
 
 @media (max-width: 480px) {
-  .sidebar-card {
-    width: 240px;
-    max-height: 85vh;
+  .sidebar {
+    width: 90%;
   }
   
   .sidebar-toggle {
     width: 40px;
     height: 40px;
-    font-size: 1.125rem;
+    font-size: 18px;
+  }
+  
+  .sidebar-header {
+    padding: 15px;
+  }
+  
+  .sidebar-link {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  
+  .sidebar-icon {
+    font-size: 1.2rem;
+  }
+  
+  .sidebar-text {
+    font-size: 0.9rem;
   }
 }
 
+/* Эффект при закрытии */
+.sidebar:not(.open) .sidebar-card {
+  animation: cardSlideOut 0.3s ease-in-out;
+}
+
+@keyframes cardSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50px) scale(0.9);
+  }
+}
+
+/* Анимация для светлой темы */
+[data-theme="light"] .sidebar-card::before,
+[data-theme="light"] .sidebar-card::after {
+  opacity: 0.3;
+}
+
+[data-theme="light"] .sidebar-header {
+  background: linear-gradient(135deg, var(--sidebar-accent), #6d4cff);
+}
+
+[data-theme="light"] .sidebar-link:hover {
+  background: linear-gradient(135deg, var(--sidebar-accent), #6d4cff);
+}
+
+[data-theme="light"] .sidebar-link.active {
+  background: linear-gradient(135deg, var(--sidebar-accent), #6d4cff);
+}
+
+/* Плавный выход курсора */
+.sidebar-link {
+  will-change: transform, background-color, box-shadow;
+}
+
+.sidebar-toggle {
+  will-change: transform, background-color;
+}
+
+/* Убираем анимации если пользователь предпочитает их отключить */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .sidebar-toggle {
+    animation: none;
+  }
+  
+  .sidebar-link {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -1,111 +1,1127 @@
-/* Минималистичный дизайн Home */
+/* Home.css */
+
+/* Основные переменные */
 .homeContainer {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: var(--spacing-xl) var(--spacing-lg);
-  min-height: calc(100vh - 144px);
-  padding-bottom: calc(var(--spacing-2xl) + 100px); /* Отступ для футера */
-}
-
-/* Summary блоки */
-.summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-xl);
-}
-
-.balanceBox, .totalsBox {
-  background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-secondary) 100%);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--spacing-xl);
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s ease;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: 20px;
   position: relative;
+  animation: pageEntrance 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Анимация входа страницы */
+@keyframes pageEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Уведомление об успехе */
+.success-toast {
+  position: fixed !important;
+  top: 20px;
+  right: 20px;
+  z-index: 1050;
+  min-width: 300px;
+  border-radius: 12px !important;
+  border: none !important;
+  box-shadow: var(--shadow-lg) !important;
+  animation: toastSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+             bounceIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: white !important;
   overflow: hidden;
 }
 
-.balanceBox::before {
+.success-toast::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmer 2s infinite;
+}
+
+.success-toast .btn-close {
+  filter: invert(1);
+  opacity: 0.8;
+}
+
+.success-toast:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Сводка */
+.summary {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  animation: slideUp 0.6s ease-out 0.1s both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.balanceBox, .totalsBox {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.balanceBox::before, .totalsBox::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
   opacity: 0;
   transition: opacity 0.3s ease;
 }
 
-.balanceBox:hover::before {
+.balanceBox:hover::before, .totalsBox:hover::before {
   opacity: 1;
 }
 
 .balanceBox:hover, .totalsBox:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-primary-light);
-  transform: translateY(-2px);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
 }
 
-.balanceBox p {
-  font-size: 0.875rem;
+.balanceBox p, .totalsBox p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 8px;
   font-weight: 500;
-  color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: var(--spacing-sm);
 }
 
 .balanceBox h2 {
   font-size: 2.5rem;
   font-weight: 700;
-  color: var(--color-text);
   margin: 0;
-  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: balancePulse 3s infinite;
 }
 
-.totalsBox {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
+@keyframes balancePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }
 
 .totalsBox p {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 1rem;
-  color: var(--color-text);
-  margin: 0;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.totalsBox p:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .income {
-  color: var(--color-success);
-  font-weight: 600;
+  color: #10b981;
+  font-weight: 700;
+  font-size: 1.2rem;
+  animation: incomeGlow 2s infinite alternate;
 }
 
 .expense {
-  color: var(--color-danger);
+  color: #ef4444;
+  font-weight: 700;
+  font-size: 1.2rem;
+  animation: expenseGlow 2s infinite alternate;
+}
+
+@keyframes incomeGlow {
+  from {
+    text-shadow: 0 0 5px rgba(16, 185, 129, 0.3);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+  }
+}
+
+@keyframes expenseGlow {
+  from {
+    text-shadow: 0 0 5px rgba(239, 68, 68, 0.3);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+  }
+}
+
+/* Контейнер для секций */
+.home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* Секции */
+.section {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: sectionAppear 0.6s ease-out;
+  margin-bottom: 20px;
+}
+
+.section:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.section-title {
+  font-size: 1.3rem;
   font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-light);
 }
 
-/* Уведомление об успехе */
-.success-toast {
-  position: fixed;
-  top: 80px;
-  right: 20px;
-  z-index: 1050;
-  min-width: 300px;
-  max-width: 400px;
-  animation: slideInRight 0.3s ease-out;
-  box-shadow: var(--shadow-lg);
-}
-
-@keyframes slideInRight {
+@keyframes sectionAppear {
   from {
     opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Секция добавления транзакций (ПЕРВАЯ) */
+.add-transaction-section {
+  animation: slideUp 0.6s ease-out 0.2s both;
+}
+
+/* Секция рекомендаций (ВТОРАЯ) */
+.recommendations-section {
+  animation: slideUp 0.6s ease-out 0.3s both;
+}
+
+/* Секция истории операций */
+.lobby-section {
+  animation: lobbyAppear 0.8s ease-out;
+}
+
+@keyframes lobbyAppear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Сообщение подтверждения удаления */
+.delete-confirm-message {
+  text-align: center;
+}
+
+.delete-amount {
+  font-size: 1.2rem;
+  margin: 15px 0;
+  padding: 10px;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  border-left: 4px solid var(--danger-color);
+}
+
+/* Контент уведомления */
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-icon {
+  font-size: 18px;
+  animation: toastIconBounce 0.5s ease;
+}
+
+@keyframes toastIconBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.toast-message {
+  flex: 1;
+}
+
+/* Стили для баланса */
+.balance-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+.balance-amount {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin: 10px 0;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  animation: balanceFloat 3s ease-in-out infinite;
+}
+
+.balance-amount.positive {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.balance-amount.negative {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+@keyframes balanceFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.balance-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Стили для итогов */
+.total-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border-light);
+  transition: transform 0.3s ease;
+}
+
+.total-item:hover {
+  transform: translateX(5px);
+}
+
+.total-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.total-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.total-value {
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+}
+
+.total-arrow {
+  font-size: 1rem;
+  opacity: 0.7;
+  animation: arrowPulse 2s infinite;
+}
+
+@keyframes arrowPulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.free-positive {
+  color: #10b981;
+}
+
+.free-negative {
+  color: #ef4444;
+}
+
+/* Градиентный фон для Home */
+.homeContainer::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(67, 97, 238, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 30%);
+  z-index: -1;
+  animation: gradientShift 15s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes gradientShift {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translate(-20px, 20px) scale(1.05);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translate(20px, -10px) scale(0.95);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(10px, 15px) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+/* Эффект пузырьков */
+.floating-bubbles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  opacity: 0.1;
+  animation: floatBubble 20s infinite linear;
+}
+
+.bubble:nth-child(1) {
+  width: 80px;
+  height: 80px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+  animation-duration: 25s;
+}
+
+.bubble:nth-child(2) {
+  width: 120px;
+  height: 120px;
+  top: 60%;
+  left: 80%;
+  animation-delay: 5s;
+  animation-duration: 30s;
+}
+
+.bubble:nth-child(3) {
+  width: 60px;
+  height: 60px;
+  top: 80%;
+  left: 20%;
+  animation-delay: 10s;
+  animation-duration: 20s;
+}
+
+.bubble:nth-child(4) {
+  width: 100px;
+  height: 100px;
+  top: 40%;
+  left: 70%;
+  animation-delay: 15s;
+  animation-duration: 35s;
+}
+
+@keyframes floatBubble {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-100px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(-200px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(-100px) rotate(270deg);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg);
+  }
+}
+
+/* Индикатор загрузки для начальных данных */
+.loading-indicator {
+  display: none;
+}
+
+.loading-indicator.active {
+  display: block;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Эффект для кнопок взаимодействия */
+.interactive-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.interactive-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+  transform-origin: 50% 50%;
+}
+
+.interactive-btn:focus:not(:active)::after {
+  animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  20% {
+    transform: scale(25, 25);
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(40, 40);
+  }
+}
+
+/* Плавное появление дочерних элементов */
+.stagger-children > * {
+  opacity: 0;
+  animation: staggerItem 0.5s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(n+6) { animation-delay: 0.6s; }
+
+@keyframes staggerItem {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Темная тема специфические настройки */
+[data-theme="dark"] .homeContainer::before {
+  opacity: 0.5;
+}
+
+[data-theme="dark"] .balanceBox,
+[data-theme="dark"] .totalsBox,
+[data-theme="dark"] .section {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .total-item {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .section-title {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .floating-bubbles {
+  opacity: 0.05;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .homeContainer {
+    padding: 15px;
+  }
+  
+  .summary {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .balanceBox h2 {
+    font-size: 2rem;
+  }
+  
+  .success-toast {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    min-width: auto;
+    max-width: calc(100% - 20px);
+  }
+  
+  .floating-bubbles {
+    display: none;
+  }
+  
+  .section {
+    padding: 20px;
+  }
+  
+  .section-title {
+    font-size: 1.1rem;
+  }
+  
+  .balance-amount {
+    font-size: 2.2rem;
+  }
+  
+  .total-value {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .homeContainer {
+    padding: 10px;
+  }
+  
+  .balanceBox, .totalsBox {
+    padding: 20px;
+  }
+  
+  .balanceBox h2 {
+    font-size: 1.8rem;
+  }
+  
+  .section {
+    padding: 15px;
+  }
+  
+  .section-title {
+    font-size: 1rem;
+    padding: 8px 0;
+  }
+}
+
+/* Эффект для положительного баланса */
+.positive-glow {
+  position: relative;
+}
+
+.positive-glow::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 25px;
+  background: linear-gradient(45deg, 
+    rgba(16, 185, 129, 0.1), 
+    rgba(5, 150, 105, 0.2), 
+    rgba(16, 185, 129, 0.1));
+  z-index: -1;
+  animation: glowPulse 2s infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Эффект тени для карточек при скролле */
+@media (prefers-reduced-motion: no-preference) {
+  .section {
+    will-change: transform, box-shadow;
+  }
+}
+
+/* Плавный скролл для всей страницы */
+.homeContainer {
+  scroll-behavior: smooth;
+}
+
+/* Анимация для секций при скролле */
+@media (prefers-reduced-motion: no-preference) {
+  .section {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: scrollReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  .add-transaction-section { animation-delay: 0.1s; }
+  .recommendations-section { animation-delay: 0.2s; }
+  .lobby-section { animation-delay: 0.3s; }
+  
+  @keyframes scrollReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Эффект для мобильных устройств */
+@media (max-width: 768px) {
+  .stagger-children {
+    gap: 10px;
+  }
+  
+  .balance-date {
+    font-size: 10px;
+  }
+}
+
+
+
+
+
+/* Добавляем в Home.css */
+
+/* Секция основного баланса */
+.main-balance-section {
+  margin-bottom: 30px;
+  animation: slideDown 0.6s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-balance-card {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(67, 97, 238, 0.3);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main-balance-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmerBalance 3s infinite;
+}
+
+@keyframes shimmerBalance {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
     transform: translateX(100%);
+  }
+}
+
+.main-balance-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(67, 97, 238, 0.4);
+}
+
+.balance-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.balance-icon {
+  font-size: 2.5rem;
+  animation: balanceIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes balanceIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.balance-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.balance-main-amount {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 20px 0;
+  text-align: center;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  animation: amountPulse 3s ease-in-out infinite;
+}
+
+@keyframes amountPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+.balance-main-amount.positive {
+  color: #ffffff;
+}
+
+.balance-main-amount.negative {
+  color: #ff6b6b;
+}
+
+.balance-details {
+  display: flex;
+  justify-content: space-around;
+  margin: 25px 0;
+  gap: 20px;
+}
+
+.balance-detail {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.balance-detail:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px);
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+
+.detail-amount {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.detail-amount.income {
+  color: #4ade80;
+}
+
+.detail-amount.expense {
+  color: #f87171;
+}
+
+.balance-date {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 15px;
+  font-style: italic;
+}
+
+/* Хедер для лобби */
+.lobby-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.transactions-count {
+  background: var(--accent-primary);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  animation: countPulse 2s infinite;
+}
+
+@keyframes countPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Удаляем старую секцию summary из Home.css */
+.summary {
+  display: none;
+}
+
+/* Медиазапросы для баланса */
+@media (max-width: 768px) {
+  .main-balance-card {
+    padding: 20px;
+  }
+  
+  .balance-main-amount {
+    font-size: 2.8rem;
+  }
+  
+  .balance-details {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .balance-detail {
+    padding: 12px;
+  }
+  
+  .detail-amount {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .balance-main-amount {
+    font-size: 2.2rem;
+  }
+  
+  .balance-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  
+  .balance-title {
+    font-size: 1.3rem;
+  }
+  
+  .balance-icon {
+    font-size: 2rem;
+  }
+}
+
+/* Добавляем в Home.css */
+
+/* Кнопка возврата на главную */
+.home-back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow);
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.home-back-btn:hover {
+  transform: translateX(5px) scale(1.05);
+  box-shadow: var(--shadow-hover);
+}
+
+.home-back-icon {
+  font-size: 1.2rem;
+  animation: homeIconBounce 2s infinite;
+}
+
+@keyframes homeIconBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.home-back-text {
+  font-size: 0.95rem;
+}
+
+/* Стили для кнопки крестика в модальном окне */
+.dialog-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.dialog-close-btn:hover {
+  opacity: 1;
+  background: var(--danger-color);
+  color: white;
+  transform: rotate(90deg) scale(1.1);
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
   }
   to {
     opacity: 1;
@@ -113,28 +1129,53 @@
   }
 }
 
-/* Адаптивность */
+/* Медиазапросы для кнопки */
 @media (max-width: 768px) {
-  .success-toast {
-    right: 10px;
-    left: 10px;
-    min-width: auto;
-    max-width: none;
-  }
-  .homeContainer {
-    padding: var(--spacing-lg) var(--spacing-md);
+  .home-back-btn {
+    top: 15px;
+    left: 15px;
+    padding: 8px 15px;
   }
   
-  .summary {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-md);
+  .home-back-text {
+    display: none;
   }
   
-  .balanceBox, .totalsBox {
-    padding: var(--spacing-lg);
+  .home-back-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    justify-content: center;
   }
-  
-  .balanceBox h2 {
-    font-size: 2rem;
+}
+
+/* Исправляем отступы для баланса */
+.main-balance-section {
+  margin-top: 60px; /* Делаем отступ для кнопки */
+}
+
+@media (max-width: 768px) {
+  .main-balance-section {
+    margin-top: 50px;
   }
+}
+
+/* Добавляем в Home.css для отладки */
+.loading-text {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Дебаг информация */
+.debug-info {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  z-index: 9999;
 }

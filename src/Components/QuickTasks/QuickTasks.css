@@ -1,259 +1,526 @@
-/* Виджет быстрых задач - всегда на виду */
+/* Основные переменные */
+:root {
+  --tasks-bg: #ffffff;
+  --tasks-border: #e0e0e0;
+  --tasks-text: #333333;
+  --tasks-accent: #4361ee;
+  --tasks-accent-hover: #3a56d4;
+  --tasks-success: #10b981;
+  --tasks-danger: #ef4444;
+  --tasks-warning: #f59e0b;
+  --tasks-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --tasks-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --tasks-radius: 12px;
+}
+
+[data-theme="dark"] {
+  --tasks-bg: #1e293b;
+  --tasks-border: #334155;
+  --tasks-text: #f1f5f9;
+  --tasks-accent: #60a5fa;
+  --tasks-accent-hover: #93c5fd;
+  --tasks-success: #34d399;
+  --tasks-danger: #f87171;
+  --tasks-warning: #fbbf24;
+  --tasks-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --tasks-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Виджет быстрых задач */
 .quick-tasks-widget {
   position: fixed;
-  bottom: var(--spacing-lg);
-  right: var(--spacing-lg);
-  z-index: 1000;
+  top: 80px; /* Подняли выше */
+  right: 20px;
   width: 320px;
-  max-height: 500px;
-  transition: all 0.3s ease;
+  z-index: 1000;
+  animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .quick-tasks-widget.minimized {
-  width: 200px;
+  opacity: 0.8;
 }
 
+.quick-tasks-widget.minimized:hover {
+  opacity: 1;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Основная карточка */
 .quick-tasks-card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-xl);
-  background: var(--color-bg);
+  background: var(--tasks-bg);
+  border: 1px solid var(--tasks-border);
+  border-radius: var(--tasks-radius);
+  box-shadow: var(--tasks-shadow);
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .quick-tasks-card:hover {
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--tasks-shadow-hover);
+  transform: translateY(-2px);
 }
 
+/* Хедер */
 .quick-tasks-header {
+  background: linear-gradient(135deg, var(--tasks-accent), #8b5cf6);
+  border: none;
+  padding: 12px 16px;
+  color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--spacing-md);
-  background: var(--color-bg-secondary);
-  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.quick-tasks-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.quick-tasks-header:hover::before {
+  left: 100%;
 }
 
 .quick-tasks-icon {
-  font-size: 1.25rem;
+  font-size: 18px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 .quick-tasks-badge {
-  background: var(--color-primary);
+  background: rgba(255, 255, 255, 0.2);
   color: white;
   padding: 2px 8px;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  border-radius: 10px;
+  font-size: 12px;
   font-weight: 600;
+  animation: pulseBadge 2s infinite;
+}
+
+@keyframes pulseBadge {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
 }
 
 .quick-tasks-toggle-btn {
-  padding: 0;
+  color: white !important;
+  padding: 4px 8px;
   min-width: 24px;
-  height: 24px;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  border: none;
+  transition: transform 0.3s ease;
 }
 
 .quick-tasks-toggle-btn:hover {
-  color: var(--color-primary);
-  background: transparent;
+  transform: scale(1.2);
+  background: rgba(255, 255, 255, 0.1) !important;
 }
 
+/* Тело карточки */
 .quick-tasks-body {
-  padding: var(--spacing-md);
+  padding: 16px;
+  background: var(--tasks-bg);
   max-height: 400px;
   overflow-y: auto;
 }
 
+/* Пустое состояние */
+.quick-tasks-empty {
+  text-align: center;
+  padding: 20px 0;
+  color: var(--tasks-text);
+  animation: fadeIn 0.5s ease;
+}
+
+.quick-tasks-empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.3;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Список задач */
 .quick-tasks-list {
-  margin-bottom: var(--spacing-md);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .quick-task-item {
-  padding: var(--spacing-sm) 0;
-  border-bottom: 1px solid var(--color-border);
-  transition: all 0.2s ease;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--tasks-border) !important;
+  padding: 12px 0 !important;
+  animation: taskAppear 0.3s ease forwards;
+  opacity: 0;
 }
 
 .quick-task-item:last-child {
-  border-bottom: none;
+  border-bottom: none !important;
 }
 
-.quick-task-item:hover {
-  background: var(--color-bg-secondary);
+@keyframes taskAppear {
+  to {
+    opacity: 1;
+  }
 }
 
 .quick-task-item.completed {
-  opacity: 0.6;
-}
-
-.quick-task-checkbox {
-  margin-top: 4px;
-}
-
-.quick-task-text {
-  font-size: 0.9375rem;
-  color: var(--color-text);
-  margin-bottom: 4px;
-  word-break: break-word;
+  opacity: 0.7;
 }
 
 .quick-task-item.completed .quick-task-text {
   text-decoration: line-through;
-  color: var(--color-text-secondary);
-}
-
-.quick-task-date {
-  font-size: 0.75rem;
-  color: var(--color-text-tertiary);
-  display: block;
-}
-
-.quick-task-delete {
-  padding: 0;
-  min-width: 24px;
-  height: 24px;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  border: none;
-  font-size: 1.25rem;
-  line-height: 1;
+  color: var(--tasks-text);
   opacity: 0.6;
+}
+
+.quick-task-checkbox .form-check-input {
+  margin-top: 4px;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.quick-task-delete:hover {
-  color: var(--color-danger);
+.quick-task-checkbox .form-check-input:checked {
+  background-color: var(--tasks-success);
+  border-color: var(--tasks-success);
+}
+
+.quick-task-checkbox .form-check-input:focus {
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.quick-task-text {
+  color: var(--tasks-text);
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  transition: all 0.3s ease;
+}
+
+.quick-task-date {
+  color: var(--tasks-text);
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+.quick-task-delete {
+  color: var(--tasks-danger) !important;
+  padding: 0 4px !important;
+  opacity: 0;
+  transition: all 0.2s ease;
+  font-size: 18px !important;
+  line-height: 1;
+}
+
+.quick-task-item:hover .quick-task-delete {
   opacity: 1;
-  background: transparent;
+}
+
+.quick-task-delete:hover {
+  transform: scale(1.2);
+  color: var(--tasks-danger) !important;
 }
 
 .quick-tasks-more {
-  padding: var(--spacing-sm);
   text-align: center;
-  border-top: 1px solid var(--color-border);
-  margin-top: var(--spacing-xs);
+  padding: 12px 0;
+  color: var(--tasks-text);
+  opacity: 0.6;
+  animation: fadeIn 0.5s ease;
 }
 
-.quick-tasks-empty {
-  text-align: center;
-  padding: var(--spacing-xl) var(--spacing-md);
-  color: var(--color-text-secondary);
+/* Кнопка добавления задачи */
+.quick-tasks-body .btn-primary {
+  background: linear-gradient(135deg, var(--tasks-accent), #8b5cf6);
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
 }
 
-.quick-tasks-empty-icon {
-  font-size: 3rem;
-  opacity: 0.3;
-  margin-bottom: var(--spacing-md);
+.quick-tasks-body .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
 }
 
-/* Адаптивность */
-@media (max-width: 768px) {
-  .quick-tasks-widget {
-    width: calc(100% - var(--spacing-lg) * 2);
-    left: var(--spacing-md);
-    bottom: var(--spacing-md);
-  }
-  
-  .quick-tasks-widget.minimized {
-    width: 180px;
-  }
+.quick-tasks-body .btn-primary:hover::before {
+  left: 100%;
 }
 
-@media (max-width: 480px) {
-  .quick-tasks-widget {
-    width: calc(100% - var(--spacing-md) * 2);
-    left: var(--spacing-sm);
-    bottom: var(--spacing-sm);
-  }
-  
-  .quick-tasks-widget.minimized {
-    width: 160px;
-  }
-  
-  .quick-tasks-body {
-    max-height: 300px;
-  }
+.quick-tasks-body .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
 }
 
-/* Стили модального окна добавления задачи */
+/* Модальное окно */
 .quick-task-modal .modal-content {
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-xl);
+  background: var(--tasks-bg);
+  border: 1px solid var(--tasks-border);
+  border-radius: var(--tasks-radius);
+  box-shadow: var(--tasks-shadow-hover);
+  animation: modalPop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .quick-task-modal-header {
-  border-bottom: 1px solid var(--color-border);
-  padding: var(--spacing-lg);
-  background: var(--color-bg-secondary);
+  background: linear-gradient(135deg, var(--tasks-accent), #8b5cf6);
+  border: none;
+  color: white;
+  border-radius: var(--tasks-radius) var(--tasks-radius) 0 0;
+  padding: 16px 20px;
 }
 
 .quick-task-modal-title {
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  font-size: 1.125rem;
+  gap: 10px;
   font-weight: 600;
-  color: var(--color-text);
-  margin: 0;
 }
 
 .modal-icon {
-  font-size: 1.25rem;
+  animation: rotateIn 0.5s ease;
+}
+
+@keyframes rotateIn {
+  from {
+    transform: rotate(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0);
+    opacity: 1;
+  }
 }
 
 .quick-task-modal-body {
-  padding: var(--spacing-lg);
+  padding: 20px;
 }
 
 .quick-task-input {
-  width: 100%;
-  padding: var(--spacing-md);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: 0.9375rem;
-  transition: all 0.2s ease;
+  background: var(--tasks-bg);
+  border: 2px solid var(--tasks-border);
+  border-radius: 8px;
+  color: var(--tasks-text);
+  padding: 12px 16px;
+  transition: all 0.3s ease;
 }
 
 .quick-task-input:focus {
-  outline: none;
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.quick-task-input::placeholder {
-  color: var(--color-text-tertiary);
+  background: var(--tasks-bg);
+  border-color: var(--tasks-accent);
+  color: var(--tasks-text);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
 }
 
 .quick-task-modal-footer {
-  border-top: 1px solid var(--color-border);
-  padding: var(--spacing-md) var(--spacing-lg);
-  background: var(--color-bg-secondary);
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--spacing-sm);
+  border-top: 1px solid var(--tasks-border);
+  padding: 16px 20px;
 }
 
-.quick-task-cancel-btn,
-.quick-task-submit-btn {
-  padding: var(--spacing-sm) var(--spacing-lg);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  border-radius: var(--radius-md);
-  transition: all 0.2s ease;
+.quick-task-cancel-btn {
+  border: 1px solid var(--tasks-border);
+  color: var(--tasks-text);
+  border-radius: 8px;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
 }
 
 .quick-task-cancel-btn:hover {
-  background: var(--color-bg-secondary);
-  border-color: var(--color-border);
+  background: var(--tasks-border);
+  border-color: var(--tasks-border);
+  transform: translateY(-1px);
+}
+
+.quick-task-submit-btn {
+  background: linear-gradient(135deg, var(--tasks-accent), #8b5cf6);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 20px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-task-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
 }
 
 .quick-task-submit-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none !important;
+  box-shadow: none !important;
 }
 
+/* Анимация добавления задачи */
+@keyframes taskAdded {
+  0% {
+    background-color: rgba(16, 185, 129, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.task-added {
+  animation: taskAdded 1s ease;
+}
+
+/* Анимация удаления задачи */
+@keyframes taskDeleted {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100px);
+    height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+  }
+}
+
+.task-deleted {
+  animation: taskDeleted 0.5s ease forwards;
+}
+
+/* Кастомный скроллбар */
+.quick-tasks-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.quick-tasks-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.quick-tasks-body::-webkit-scrollbar-thumb {
+  background: var(--tasks-border);
+  border-radius: 3px;
+}
+
+.quick-tasks-body::-webkit-scrollbar-thumb:hover {
+  background: var(--tasks-accent);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .quick-tasks-widget {
+    position: fixed;
+    top: 70px; /* Немного выше для мобильных */
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  
+  .quick-task-modal .modal-dialog {
+    margin: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .quick-tasks-widget {
+    top: 60px;
+    max-width: 280px;
+  }
+  
+  .quick-task-modal .modal-dialog {
+    margin: 10px;
+  }
+}
+
+/* Эффект для чекбокса при клике */
+.quick-task-checkbox .form-check-input:active {
+  transform: scale(0.95);
+}
+
+/* Плавное изменение состояния */
+.quick-task-item {
+  transition: all 0.3s ease;
+}
+
+/* Эффект для завершенных задач */
+.quick-task-item.completed {
+  animation: completeTask 0.5s ease;
+}
+
+@keyframes completeTask {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

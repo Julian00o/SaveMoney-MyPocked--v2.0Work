@@ -5,7 +5,7 @@ import { formatCurrency, formatAmount } from '../utils/currencyFormatter';
 import { EXPENSE_CATEGORIES } from '../utils/categories';
 import { generateId } from '../utils/idGenerator';
 import './Budgets.css';
-
+ 
 function Budgets() {
   const [budgets, setBudgets] = useLocalStorage('budgets', []);
   const [transactions] = useLocalStorage('transactions', []);

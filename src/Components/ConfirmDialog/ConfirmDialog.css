@@ -1,0 +1,333 @@
+/* ConfirmDialog.css */
+
+/* CSS переменные для светлой и темной темы */
+:root {
+  --dialog-bg: #ffffff;
+  --dialog-text: #212529;
+  --dialog-text-secondary: #6c757d;
+  --dialog-border: #dee2e6;
+  --dialog-accent: #4361ee;
+  --dialog-danger: #e74c3c;
+  --dialog-danger-hover: #dc2626;
+  --dialog-secondary: #6c757d;
+  --dialog-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  --dialog-radius: 16px;
+  --dialog-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --dialog-bg: #1e1e1e;
+  --dialog-text: #f8f9fa;
+  --dialog-text-secondary: #adb5bd;
+  --dialog-border: #343a40;
+  --dialog-accent: #60a5fa;
+  --dialog-danger: #f87171;
+  --dialog-danger-hover: #ef4444;
+  --dialog-secondary: #adb5bd;
+  --dialog-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Модальное окно */
+.confirm-dialog .modal-content {
+  background: var(--dialog-bg);
+  border: 1px solid var(--dialog-border);
+  border-radius: var(--dialog-radius);
+  box-shadow: var(--dialog-shadow);
+  animation: dialogAppear 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+}
+
+.confirm-dialog .modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--dialog-danger), var(--dialog-danger-hover));
+  animation: lineGlow 2s infinite alternate;
+}
+
+@keyframes dialogAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lineGlow {
+  0% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Хедер */
+.confirm-dialog-header {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.1), rgba(220, 38, 38, 0.05));
+  border: none;
+  border-radius: var(--dialog-radius) var(--dialog-radius) 0 0;
+  padding: 20px 25px;
+  position: relative;
+}
+
+.confirm-dialog-title {
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin: 0;
+  color: var(--dialog-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dialog-title-icon {
+  font-size: 1.4rem;
+  animation: iconShake 0.5s ease;
+}
+
+@keyframes iconShake {
+  0%, 100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Кнопка закрытия */
+.dialog-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  border: none;
+  color: var(--dialog-text-secondary);
+  font-size: 1.8rem;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--dialog-transition);
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.dialog-close-btn:hover {
+  opacity: 1;
+  background: var(--dialog-danger);
+  color: white;
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
+/* Тело модального окна */
+.confirm-dialog-body {
+  padding: 25px;
+  color: var(--dialog-text);
+}
+
+.dialog-message {
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.dialog-message p {
+  margin: 0;
+}
+
+/* Футер модального окна */
+.confirm-dialog-footer {
+  border-top: 1px solid var(--dialog-border);
+  padding: 20px 25px;
+  background: var(--dialog-bg);
+  border-radius: 0 0 var(--dialog-radius) var(--dialog-radius);
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.dialog-cancel-btn,
+.dialog-confirm-btn {
+  padding: 10px 25px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: var(--dialog-transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.dialog-cancel-btn::before,
+.dialog-confirm-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.dialog-cancel-btn:hover::before,
+.dialog-confirm-btn:hover::before {
+  left: 100%;
+}
+
+.dialog-cancel-btn {
+  background: transparent;
+  border: 2px solid var(--dialog-border);
+  color: var(--dialog-text);
+}
+
+.dialog-cancel-btn:hover {
+  background: var(--dialog-border);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dialog-confirm-btn {
+  background: linear-gradient(135deg, var(--dialog-danger), var(--dialog-danger-hover));
+  border: none;
+  color: white;
+}
+
+.dialog-confirm-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.dialog-cancel-btn:hover .btn-icon {
+  animation: cancelIcon 0.5s ease;
+}
+
+.dialog-confirm-btn:hover .btn-icon {
+  animation: confirmIcon 0.5s ease;
+}
+
+@keyframes cancelIcon {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes confirmIcon {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Декоративный элемент */
+.confirm-dialog .modal-content::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(231, 76, 60, 0.05) 0%, transparent 70%);
+  z-index: -1;
+  animation: dialogOrb 20s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes dialogOrb {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-100px, 100px) rotate(360deg);
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .confirm-dialog .modal-dialog {
+    margin: 15px;
+  }
+  
+  .confirm-dialog-header {
+    padding: 15px 20px;
+  }
+  
+  .confirm-dialog-title {
+    font-size: 1.1rem;
+  }
+  
+  .confirm-dialog-body {
+    padding: 20px;
+  }
+  
+  .confirm-dialog-footer {
+    padding: 15px 20px;
+    flex-direction: column;
+  }
+  
+  .dialog-cancel-btn,
+  .dialog-confirm-btn {
+    min-width: 100%;
+    padding: 12px;
+  }
+  
+  .dialog-close-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 1.5rem;
+    top: 10px;
+    right: 10px;
+  }
+}
+
+/* Стили для светлой темы */
+[data-theme="light"] .confirm-dialog-header {
+  background: linear-gradient(135deg, rgba(231, 76, 60, 0.08), rgba(220, 38, 38, 0.04));
+}
+
+[data-theme="light"] .dialog-close-btn:hover {
+  background: linear-gradient(135deg, var(--dialog-danger), var(--dialog-danger-hover));
+}
+
+/* Убираем анимации если пользователь предпочитает их отключить */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .confirm-dialog .modal-content {
+    animation: none;
+  }
+}

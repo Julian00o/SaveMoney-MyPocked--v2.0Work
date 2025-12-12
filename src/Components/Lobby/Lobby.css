@@ -1,39 +1,160 @@
-/* Минималистичный список транзакций */
+/* Lobby.css - только основные стили */
 .lobby {
-  margin-top: var(--spacing-xl);
+  width: 100%;
 }
 
-.lobby h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: var(--spacing-lg);
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.empty-state-subtext {
+  font-size: 14px;
+  color: var(--text-secondary);
 }
 
 .transactions-list {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: 10px;
 }
 
 .transaction-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--spacing-md);
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  padding: 15px;
+  background: var(--bg-card);
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
   transition: all 0.3s ease;
-  border-left: 4px solid transparent;
-  animation: slideIn 0.3s ease-out;
 }
 
-@keyframes slideIn {
+.transaction-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.transaction-info {
+  flex: 1;
+}
+
+.transaction-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.transaction-type-icon {
+  font-size: 20px;
+}
+
+.transaction-details {
+  flex: 1;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.category-badge {
+  background: var(--accent-primary);
+  color: white;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  display: inline-block;
+}
+
+.transaction-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.date {
+  font-size: 14px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.date-icon {
+  font-size: 14px;
+}
+
+.amount {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.amount.income {
+  color: #10b981;
+}
+
+.amount.expense {
+  color: #ef4444;
+}
+
+.delete-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--danger-color);
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  margin-left: 15px;
+}
+
+.delete-btn:hover {
+  background: var(--danger-color);
+  color: white;
+  border-color: var(--danger-color);
+  transform: scale(1.05);
+}
+
+.delete-icon {
+  font-size: 16px;
+}
+
+.delete-text {
+  display: inline-block;
+}
+
+/* Анимации */
+.new-transaction {
+  animation: newTransaction 0.5s ease;
+}
+
+@keyframes newTransaction {
   from {
     opacity: 0;
-    transform: translateX(-10px);
+    transform: translateX(50px);
   }
   to {
     opacity: 1;
@@ -41,111 +162,19 @@
   }
 }
 
-.transaction-item:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-border-light);
-  transform: translateX(4px);
-  background: var(--color-bg-secondary);
+.deleting-transaction {
+  animation: deleteTransaction 0.5s ease forwards;
 }
 
-.transaction-item.income {
-  border-left-color: var(--color-success);
-}
-
-.transaction-item.expense {
-  border-left-color: var(--color-danger);
-}
-
-.transaction-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-}
-
-.transaction-main {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  flex-wrap: wrap;
-}
-
-.transaction-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-}
-
-.empty-state {
-  text-align: center;
-  color: var(--color-text-secondary);
-  padding: var(--spacing-xl);
-  font-size: 1rem;
-}
-
-.category-badge {
-  font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  background: var(--color-bg-secondary);
-  color: var(--color-text-secondary);
-  font-weight: 500;
-}
-
-.title {
-  font-weight: 600;
-  color: var(--color-text);
-  font-size: 1rem;
-}
-
-.date {
-  color: var(--color-text-secondary);
-  font-size: 0.875rem;
-}
-
-.amount {
-  font-weight: 600;
-  font-size: 1.125rem;
-}
-
-.amount.income {
-  color: var(--color-success);
-}
-
-.amount.expense {
-  color: var(--color-danger);
-}
-
-.delete-btn {
-  background: transparent;
-  color: var(--color-text-tertiary);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  width: 36px;
-  height: 36px;
-  cursor: pointer;
-  font-size: 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-  margin-left: var(--spacing-md);
-  flex-shrink: 0;
-  line-height: 1;
-  font-weight: 300;
-}
-
-.delete-btn:hover {
-  background: var(--color-danger);
-  color: white;
-  border-color: var(--color-danger);
-  transform: rotate(90deg) scale(1.1);
-  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
-}
-
-.delete-btn:active {
-  transform: rotate(90deg) scale(0.95);
+@keyframes deleteTransaction {
+  to {
+    opacity: 0;
+    transform: translateX(-100px);
+    height: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+  }
 }
 
 /* Адаптивность */
@@ -153,11 +182,15 @@
   .transaction-item {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--spacing-sm);
+    gap: 10px;
   }
   
   .delete-btn {
     align-self: flex-end;
     margin-left: 0;
+  }
+  
+  .delete-text {
+    display: none;
   }
 }

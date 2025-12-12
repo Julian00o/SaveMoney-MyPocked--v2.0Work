@@ -1,26 +1,64 @@
 import { Modal, Button } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 
-/**
- * Компонент для подтверждения действий
- * Заменяет window.confirm на красивое модальное окно
- */
-function ConfirmDialog({ show, onHide, onConfirm, title, message, confirmText = 'Подтвердить', variant = 'danger' }) {
+function ConfirmDialog({ 
+  show, 
+  onHide, 
+  onConfirm, 
+  title, 
+  message, 
+  confirmText = 'Подтвердить',
+  variant = 'danger'
+}) {
+  const navigate = useNavigate();
+
+  const handleCloseWithRedirect = () => {
+    console.log('Closing dialog and redirecting to home');
+    navigate('/');
+    onHide();
+  };
+
+  const handleConfirmClick = () => {
+    console.log('Confirming action');
+    onConfirm();
+    onHide();
+  };
+
   return (
-    <Modal show={show} onHide={onHide} centered>
+    <Modal 
+      show={show} 
+      onHide={onHide} 
+      centered
+      backdrop="static"
+    >
       <Modal.Header closeButton>
-        <Modal.Title>{title}</Modal.Title>
+        <Modal.Title style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+          <span>{title}</span>
+          <button 
+            onClick={handleCloseWithRedirect}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              fontSize: '24px',
+              color: '#dc3545',
+              cursor: 'pointer',
+              padding: '0 10px',
+              lineHeight: '1'
+            }}
+            title="Закрыть и перейти на главную"
+          >
+            ✕
+          </button>
+        </Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <p style={{ color: 'var(--color-text)', margin: 0 }}>{message}</p>
+        {message}
       </Modal.Body>
       <Modal.Footer>
         <Button variant="secondary" onClick={onHide}>
           Отмена
         </Button>
-        <Button variant={variant} onClick={() => {
-          onConfirm();
-          onHide();
-        }}>
+        <Button variant={variant} onClick={handleConfirmClick}>
           {confirmText}
         </Button>
       </Modal.Footer>
@@ -29,4 +67,3 @@ function ConfirmDialog({ show, onHide, onConfirm, title, message, confirmText = 
 }
 
 export default ConfirmDialog;
-
